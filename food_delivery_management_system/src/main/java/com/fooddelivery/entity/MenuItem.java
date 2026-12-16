@@ -1,6 +1,7 @@
 
 package com.fooddelivery.entity;
 
+import com.fooddelivery.enums.ItemCategory;
 import java.math.BigDecimal;
 
 public abstract class MenuItem {
@@ -10,31 +11,31 @@ public abstract class MenuItem {
     private String itemName;
     private BigDecimal itemPrice;
     private boolean available;
-    private ItemCategory itemCategory;
+    private final ItemCategory itemCategory;
 
     // Constructor
-    public MenuItem(String itemId,
-                    String itemName,
-                    BigDecimal itemPrice,
-                    boolean available,
-                    ItemCategory itemCategory) {
+    public MenuItem(
+            String itemId,
+            String itemName,
+            BigDecimal itemPrice,
+            boolean available,
+            ItemCategory itemCategory) {
 
         if (itemId == null || itemId.isBlank()) {
             throw new IllegalArgumentException("Item ID cannot be empty");
         }
 
+        if (itemCategory == null) {
+            throw new IllegalArgumentException("Item category cannot be null");
+        }
+
         this.itemId = itemId.trim();
+        this.itemCategory = itemCategory;
 
         setItemName(itemName);
         setItemPrice(itemPrice);
 
         this.available = available;
-
-        if (itemCategory == null) {
-            throw new IllegalArgumentException("Item category cannot be null");
-        }
-
-        this.itemCategory = itemCategory;
     }
 
     // Getters
@@ -90,17 +91,5 @@ public abstract class MenuItem {
 
     public void makeUnavailable() {
         this.available = false;
-    }
-
-    // Display item information
-    public void displayItemDetails() {
-
-        System.out.println("===== Menu Item Details =====");
-        System.out.println("Item ID: " + itemId);
-        System.out.println("Item Name: " + itemName);
-        System.out.println("Item Price: " + itemPrice);
-        System.out.println("Availability: " + (available ? "Available" : "Unavailable"));
-        System.out.println("Category: " + itemCategory);
-        System.out.println("=============================");
     }
 }

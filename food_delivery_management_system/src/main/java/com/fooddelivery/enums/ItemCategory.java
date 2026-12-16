@@ -1,4 +1,4 @@
-package com.fooddelivery.entity;
+package com.fooddelivery.enums;
 
 public enum ItemCategory {
     FOOD,
