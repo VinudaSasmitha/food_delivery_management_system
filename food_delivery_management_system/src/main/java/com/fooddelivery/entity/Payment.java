@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 
 public class Payment {
 
+    // Attributes
     private final Long paymentId;
     private final Order order;
     private final BigDecimal amount;
@@ -17,6 +18,7 @@ public class Payment {
     private PaymentMethod paymentMethod;
     private PaymentStatus paymentStatus;
 
+    // Constructor
     public Payment(
             Long paymentId,
             Order order,
@@ -24,20 +26,26 @@ public class Payment {
             PaymentMethod paymentMethod,
             PaymentStatus paymentStatus) {
 
-        if (paymentId == null || paymentId <= 0)
+        if (paymentId == null || paymentId <= 0) {
             throw new IllegalArgumentException("Invalid payment ID");
+        }
 
-        if (order == null)
+        if (order == null) {
             throw new IllegalArgumentException("Order cannot be null");
+        }
 
-        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0)
+        if (amount == null ||
+                amount.compareTo(BigDecimal.ZERO) <= 0) {
+
             throw new IllegalArgumentException("Invalid payment amount");
+        }
 
         order.validateOrder();
 
-        if (amount.compareTo(order.calculateTotalAmount()) != 0)
+        if (amount.compareTo(order.calculateTotalAmount()) != 0) {
             throw new IllegalArgumentException(
                     "Payment amount does not match order total");
+        }
 
         this.paymentId = paymentId;
         this.order = order;
@@ -48,24 +56,47 @@ public class Payment {
         setPaymentStatus(paymentStatus);
     }
 
-    public Long getPaymentId() { return paymentId; }
-    public Order getOrder() { return order; }
-    public BigDecimal getAmount() { return amount; }
-    public LocalDateTime getPaymentDate() { return paymentDate; }
-    public PaymentMethod getPaymentMethod() { return paymentMethod; }
-    public PaymentStatus getPaymentStatus() { return paymentStatus; }
-
-    public void setPaymentMethod(PaymentMethod method) {
-        if (method == null)
-            throw new IllegalArgumentException("Invalid payment method");
-
-        this.paymentMethod = method;
+    // Getters
+    public Long getPaymentId() {
+        return paymentId;
     }
 
-    public void setPaymentStatus(PaymentStatus status) {
-        if (status == null)
-            throw new IllegalArgumentException("Invalid payment status");
+    public Order getOrder() {
+        return order;
+    }
 
-        this.paymentStatus = status;
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public LocalDateTime getPaymentDate() {
+        return paymentDate;
+    }
+
+    public PaymentMethod getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public PaymentStatus getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    // Setters with validation
+    public void setPaymentMethod(PaymentMethod paymentMethod) {
+
+        if (paymentMethod == null) {
+            throw new IllegalArgumentException("Invalid payment method");
+        }
+
+        this.paymentMethod = paymentMethod;
+    }
+
+    public void setPaymentStatus(PaymentStatus paymentStatus) {
+
+        if (paymentStatus == null) {
+            throw new IllegalArgumentException("Invalid payment status");
+        }
+
+        this.paymentStatus = paymentStatus;
     }
 }

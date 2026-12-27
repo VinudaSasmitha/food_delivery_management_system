@@ -2,6 +2,7 @@
 package com.fooddelivery.repository;
 
 import com.fooddelivery.entity.Courier;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -11,9 +12,9 @@ public interface CourierRepository {
 
     List<Courier> findAll();
 
-    Optional<Courier> findById(String courierId);
+    Optional<Courier> findById(Long courierId);
 
-    boolean existsById(String courierId);
+    boolean existsById(Long courierId);
 
-    boolean deleteById(String courierId);
+    boolean deleteById(Long courierId);
 }

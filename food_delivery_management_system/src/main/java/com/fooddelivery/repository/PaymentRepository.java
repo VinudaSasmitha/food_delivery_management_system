@@ -2,6 +2,7 @@
 package com.fooddelivery.repository;
 
 import com.fooddelivery.entity.Payment;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -11,9 +12,9 @@ public interface PaymentRepository {
 
     List<Payment> findAll();
 
-    Optional<Payment> findById(String paymentId);
+    Optional<Payment> findById(Long paymentId);
 
-    boolean existsById(String paymentId);
+    boolean existsById(Long paymentId);
 
-    boolean deleteById(String paymentId);
+    boolean deleteById(Long paymentId);
 }
