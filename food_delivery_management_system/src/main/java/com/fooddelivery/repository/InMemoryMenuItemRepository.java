@@ -13,13 +13,11 @@ public class InMemoryMenuItemRepository implements MenuItemRepository {
 
     @Override
     public MenuItem save(MenuItem menuItem) {
-
         if (menuItem == null) {
             throw new IllegalArgumentException("Menu item cannot be null");
         }
 
         menuItems.put(menuItem.getItemId(), menuItem);
-
         return menuItem;
     }
 
