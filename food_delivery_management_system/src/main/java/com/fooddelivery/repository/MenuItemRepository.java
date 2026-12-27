@@ -2,7 +2,6 @@
 package com.fooddelivery.repository;
 
 import com.fooddelivery.entity.MenuItem;
-
 import java.util.List;
 import java.util.Optional;
 

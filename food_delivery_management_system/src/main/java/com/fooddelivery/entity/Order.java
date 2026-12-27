@@ -1,3 +1,4 @@
+
 package com.fooddelivery.entity;
 
 import com.fooddelivery.enums.OrderStatus;
@@ -23,13 +24,17 @@ public class Order {
     public Order(Long orderId, Customer customer,
                  Restaurant restaurant, OrderStatus orderStatus) {
 
-        if (orderId == null || orderId <= 0) {
+        if (orderId == null || orderId <= 0)
             throw new IllegalArgumentException("Invalid order ID");
-        }
 
-        if (customer == null || restaurant == null || orderStatus == null) {
+        if (customer == null || restaurant == null || orderStatus == null)
             throw new IllegalArgumentException("Invalid order information");
-        }
+
+        if (!customer.isActive())
+            throw new IllegalStateException("Customer is inactive");
+
+        if (!restaurant.isAvailable())
+            throw new IllegalStateException("Restaurant is unavailable");
 
         this.orderId = orderId;
         this.customer = customer;
@@ -40,49 +45,42 @@ public class Order {
         this.orderItems = new ArrayList<>();
     }
 
-    public Long getOrderId() {
-        return orderId;
-    }
-
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public Restaurant getRestaurant() {
-        return restaurant;
-    }
-
-    public LocalDateTime getOrderDate() {
-        return orderDate;
-    }
-
-    public OrderStatus getOrderStatus() {
-        return orderStatus;
-    }
+    public Long getOrderId() { return orderId; }
+    public Customer getCustomer() { return customer; }
+    public Restaurant getRestaurant() { return restaurant; }
+    public LocalDateTime getOrderDate() { return orderDate; }
+    public OrderStatus getOrderStatus() { return orderStatus; }
 
     public List<OrderItem> getOrderItems() {
         return Collections.unmodifiableList(orderItems);
     }
 
-    public void setOrderStatus(OrderStatus orderStatus) {
-        if (orderStatus == null) {
-            throw new IllegalArgumentException("Order status cannot be null");
-        }
-        this.orderStatus = orderStatus;
+    public void setOrderStatus(OrderStatus status) {
+        if (status == null)
+            throw new IllegalArgumentException("Invalid order status");
+
+        this.orderStatus = status;
     }
 
     public void addOrderItem(OrderItem orderItem) {
-        if (orderItem == null) {
+
+        if (orderItem == null)
             throw new IllegalArgumentException("Order item cannot be null");
+
+        if (orderItem.getMenuItem().getRestaurant().getRestaurantId()
+                .equals(restaurant.getRestaurantId()) == false) {
+
+            throw new IllegalArgumentException(
+                    "All order items must belong to the same restaurant");
         }
+
         orderItems.add(orderItem);
     }
 
     public void removeOrderItem(Long orderItemId) {
 
-        if (orderItemId == null) {
-            throw new IllegalArgumentException("Order item ID cannot be null");
-        }
+        if (orderItemId == null)
+            throw new IllegalArgumentException("Invalid order item ID");
 
         Iterator<OrderItem> iterator = orderItems.iterator();
 
@@ -111,12 +109,17 @@ public class Order {
 
     public int getTotalQuantity() {
 
-        int totalQuantity = 0;
+        int total = 0;
 
         for (OrderItem item : orderItems) {
-            totalQuantity += item.getQuantity();
+            total += item.getQuantity();
         }
 
-        return totalQuantity;
+        return total;
+    }
+
+    public void validateOrder() {
+        if (orderItems.isEmpty())
+            throw new IllegalStateException("Order must contain items");
     }
 }

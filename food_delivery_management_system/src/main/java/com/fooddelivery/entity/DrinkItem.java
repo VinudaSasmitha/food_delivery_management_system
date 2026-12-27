@@ -10,14 +10,10 @@ public class DrinkItem extends MenuItem {
             String itemId,
             String itemName,
             BigDecimal itemPrice,
-            boolean available) {
+            boolean available,
+            Restaurant restaurant) {
 
-        super(
-                itemId,
-                itemName,
-                itemPrice,
-                available,
-                ItemCategory.DRINK
-        );
+        super(itemId, itemName, itemPrice,
+                available, ItemCategory.DRINK, restaurant);
     }
 }

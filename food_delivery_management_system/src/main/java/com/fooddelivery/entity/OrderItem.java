@@ -1,3 +1,4 @@
+
 package com.fooddelivery.entity;
 
 import java.math.BigDecimal;
@@ -12,17 +13,14 @@ public class OrderItem {
 
     public OrderItem(Long orderItemId, MenuItem menuItem, int quantity) {
 
-        if (orderItemId == null || orderItemId <= 0) {
+        if (orderItemId == null || orderItemId <= 0)
             throw new IllegalArgumentException("Invalid order item ID");
-        }
 
-        if (menuItem == null) {
+        if (menuItem == null)
             throw new IllegalArgumentException("Menu item cannot be null");
-        }
 
-        if (!menuItem.isAvailable()) {
-            throw new IllegalArgumentException("Menu item is unavailable");
-        }
+        if (!menuItem.isAvailable())
+            throw new IllegalArgumentException("Menu item unavailable");
 
         this.orderItemId = orderItemId;
         this.menuItem = menuItem;
@@ -31,26 +29,15 @@ public class OrderItem {
         setQuantity(quantity);
     }
 
-    public Long getOrderItemId() {
-        return orderItemId;
-    }
-
-    public MenuItem getMenuItem() {
-        return menuItem;
-    }
-
-    public BigDecimal getUnitPrice() {
-        return unitPrice;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
+    public Long getOrderItemId() { return orderItemId; }
+    public MenuItem getMenuItem() { return menuItem; }
+    public BigDecimal getUnitPrice() { return unitPrice; }
+    public int getQuantity() { return quantity; }
 
     public void setQuantity(int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be greater than zero");
-        }
+        if (quantity <= 0)
+            throw new IllegalArgumentException("Invalid quantity");
+
         this.quantity = quantity;
     }
 

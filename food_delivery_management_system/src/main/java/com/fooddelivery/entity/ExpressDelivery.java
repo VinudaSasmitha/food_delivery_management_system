@@ -1,3 +1,4 @@
+
 package com.fooddelivery.entity;
 
 import com.fooddelivery.enums.DeliveryStatus;
@@ -6,18 +7,19 @@ import java.math.BigDecimal;
 
 public class ExpressDelivery extends Delivery {
 
-    private static final String DELIVERY_TYPE = "EXPRESS";
-
     private BigDecimal expressSurcharge;
 
-    public ExpressDelivery(Long deliveryId, Order order,
-                           Courier courier, String deliveryAddress,
-                           BigDecimal deliveryFee,
-                           BigDecimal expressSurcharge,
-                           DeliveryStatus deliveryStatus) {
+    public ExpressDelivery(
+            Long deliveryId,
+            Order order,
+            Courier courier,
+            String deliveryAddress,
+            BigDecimal distanceKm,
+            BigDecimal expressSurcharge,
+            DeliveryStatus deliveryStatus) {
 
         super(deliveryId, order, courier, deliveryAddress,
-                deliveryFee, deliveryStatus);
+                distanceKm, deliveryStatus);
 
         setExpressSurcharge(expressSurcharge);
     }
@@ -26,19 +28,23 @@ public class ExpressDelivery extends Delivery {
         return expressSurcharge;
     }
 
-    public void setExpressSurcharge(BigDecimal expressSurcharge) {
-        if (expressSurcharge == null ||
-                expressSurcharge.compareTo(BigDecimal.ZERO) < 0) {
+    public void setExpressSurcharge(BigDecimal surcharge) {
+
+        if (surcharge == null ||
+                surcharge.compareTo(BigDecimal.ZERO) < 0)
             throw new IllegalArgumentException("Invalid express surcharge");
-        }
-        this.expressSurcharge = expressSurcharge;
+
+        this.expressSurcharge = surcharge;
+    }
+
+    @Override
+    public BigDecimal calculateTotalDeliveryFee(BigDecimal ratePerKm) {
+
+        return calculateDistanceFee(ratePerKm)
+                .add(expressSurcharge);
     }
 
     public String getDeliveryType() {
-        return DELIVERY_TYPE;
-    }
-
-    public BigDecimal calculateTotalDeliveryFee() {
-        return getDeliveryFee().add(expressSurcharge);
+        return "EXPRESS";
     }
 }

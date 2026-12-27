@@ -6,39 +6,40 @@ import java.math.BigDecimal;
 
 public abstract class MenuItem {
 
-    // Attributes
     private final String itemId;
+    private final ItemCategory itemCategory;
+    private final Restaurant restaurant;
+
     private String itemName;
     private BigDecimal itemPrice;
     private boolean available;
-    private final ItemCategory itemCategory;
 
-    // Constructor
     public MenuItem(
             String itemId,
             String itemName,
             BigDecimal itemPrice,
             boolean available,
-            ItemCategory itemCategory) {
+            ItemCategory itemCategory,
+            Restaurant restaurant) {
 
-        if (itemId == null || itemId.isBlank()) {
-            throw new IllegalArgumentException("Item ID cannot be empty");
-        }
+        if (itemId == null || itemId.isBlank())
+            throw new IllegalArgumentException("Invalid item ID");
 
-        if (itemCategory == null) {
-            throw new IllegalArgumentException("Item category cannot be null");
-        }
+        if (itemCategory == null)
+            throw new IllegalArgumentException("Category cannot be null");
+
+        if (restaurant == null)
+            throw new IllegalArgumentException("Restaurant cannot be null");
 
         this.itemId = itemId.trim();
         this.itemCategory = itemCategory;
+        this.restaurant = restaurant;
 
         setItemName(itemName);
         setItemPrice(itemPrice);
-
         this.available = available;
     }
 
-    // Getters
     public String getItemId() {
         return itemId;
     }
@@ -59,23 +60,21 @@ public abstract class MenuItem {
         return itemCategory;
     }
 
-    // Setters with validation
-    public void setItemName(String itemName) {
+    public Restaurant getRestaurant() {
+        return restaurant;
+    }
 
-        if (itemName == null || itemName.isBlank()) {
-            throw new IllegalArgumentException("Item name cannot be empty");
-        }
+    public void setItemName(String itemName) {
+        if (itemName == null || itemName.isBlank())
+            throw new IllegalArgumentException("Invalid item name");
 
         this.itemName = itemName.trim();
     }
 
     public void setItemPrice(BigDecimal itemPrice) {
-
         if (itemPrice == null ||
-                itemPrice.compareTo(BigDecimal.ZERO) <= 0) {
-
+                itemPrice.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Invalid item price");
-        }
 
         this.itemPrice = itemPrice;
     }
@@ -84,7 +83,6 @@ public abstract class MenuItem {
         this.available = available;
     }
 
-    // Availability methods
     public void makeAvailable() {
         this.available = true;
     }
