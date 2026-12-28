@@ -16,7 +16,6 @@ public class MenuItemService {
     }
 
     public MenuItem createMenuItem(MenuItem menuItem) {
-
         if (menuItem == null) {
             throw new IllegalArgumentException("Menu item cannot be null");
         }
@@ -33,31 +32,16 @@ public class MenuItemService {
     }
 
     public MenuItem getMenuItemById(String itemId) {
-
         return menuItemRepository.findById(itemId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Menu item not found"));
     }
 
-    public MenuItem updateMenuItem(
-            String itemId,
-            MenuItem updatedItem) {
+    public MenuItem updateMenuItem(String itemId, MenuItem updatedItem) {
+        MenuItem existing = getMenuItemById(itemId);
 
         if (updatedItem == null) {
             throw new IllegalArgumentException("Menu item cannot be null");
-        }
-
-        MenuItem existing = getMenuItemById(itemId);
-
-        if (!existing.getRestaurant().getRestaurantId()
-                .equals(updatedItem.getRestaurant().getRestaurantId())) {
-            throw new IllegalArgumentException(
-                    "Cannot change menu item's restaurant");
-        }
-
-        if (existing.getItemCategory() != updatedItem.getItemCategory()) {
-            throw new IllegalArgumentException(
-                    "Cannot change menu item's category");
         }
 
         existing.setItemName(updatedItem.getItemName());
@@ -68,14 +52,12 @@ public class MenuItemService {
     }
 
     public void deleteMenuItem(String itemId) {
-
         if (!menuItemRepository.deleteById(itemId)) {
             throw new IllegalArgumentException("Menu item not found");
         }
     }
 
     public List<MenuItem> getAvailableMenuItems() {
-
         return menuItemRepository.findAll()
                 .stream()
                 .filter(MenuItem::isAvailable)

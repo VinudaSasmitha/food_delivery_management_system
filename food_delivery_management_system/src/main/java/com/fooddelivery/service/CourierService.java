@@ -16,7 +16,6 @@ public class CourierService {
     }
 
     public Courier createCourier(Courier courier) {
-
         if (courier == null) {
             throw new IllegalArgumentException("Courier cannot be null");
         }
@@ -33,21 +32,17 @@ public class CourierService {
     }
 
     public Courier getCourierById(Long courierId) {
-
         return courierRepository.findById(courierId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Courier not found"));
     }
 
-    public Courier updateCourier(
-            Long courierId,
-            Courier updatedCourier) {
+    public Courier updateCourier(Long courierId, Courier updatedCourier) {
+        Courier existing = getCourierById(courierId);
 
         if (updatedCourier == null) {
             throw new IllegalArgumentException("Courier cannot be null");
         }
-
-        Courier existing = getCourierById(courierId);
 
         existing.setCourierName(updatedCourier.getCourierName());
         existing.setPhoneNumber(updatedCourier.getPhoneNumber());
@@ -57,25 +52,7 @@ public class CourierService {
         return courierRepository.save(existing);
     }
 
-    public void makeCourierUnavailable(Long courierId) {
-
-        Courier courier = getCourierById(courierId);
-
-        courier.makeUnavailable();
-
-        courierRepository.save(courier);
-    }
-
-    public List<Courier> getAvailableCouriers() {
-
-        return courierRepository.findAll()
-                .stream()
-                .filter(Courier::isAvailable)
-                .toList();
-    }
-
     public void deleteCourier(Long courierId) {
-
         Courier courier = getCourierById(courierId);
 
         if (!courier.isAvailable()) {
@@ -84,5 +61,12 @@ public class CourierService {
         }
 
         courierRepository.deleteById(courierId);
+    }
+
+    public List<Courier> getAvailableCouriers() {
+        return courierRepository.findAll()
+                .stream()
+                .filter(Courier::isAvailable)
+                .toList();
     }
 }

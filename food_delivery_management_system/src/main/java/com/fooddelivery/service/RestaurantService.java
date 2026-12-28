@@ -16,7 +16,6 @@ public class RestaurantService {
     }
 
     public Restaurant createRestaurant(Restaurant restaurant) {
-
         if (restaurant == null) {
             throw new IllegalArgumentException("Restaurant cannot be null");
         }
@@ -33,21 +32,19 @@ public class RestaurantService {
     }
 
     public Restaurant getRestaurantById(Long restaurantId) {
-
         return restaurantRepository.findById(restaurantId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Restaurant not found"));
     }
 
-    public Restaurant updateRestaurant(
-            Long restaurantId,
-            Restaurant updatedRestaurant) {
+    public Restaurant updateRestaurant(Long restaurantId,
+                                       Restaurant updatedRestaurant) {
+
+        Restaurant existing = getRestaurantById(restaurantId);
 
         if (updatedRestaurant == null) {
             throw new IllegalArgumentException("Restaurant cannot be null");
         }
-
-        Restaurant existing = getRestaurantById(restaurantId);
 
         existing.setRestaurantName(updatedRestaurant.getRestaurantName());
         existing.setAddress(updatedRestaurant.getAddress());
@@ -64,7 +61,6 @@ public class RestaurantService {
     }
 
     public void deleteRestaurant(Long restaurantId) {
-
         if (!restaurantRepository.deleteById(restaurantId)) {
             throw new IllegalArgumentException("Restaurant not found");
         }
