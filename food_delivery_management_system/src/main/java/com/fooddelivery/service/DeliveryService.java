@@ -72,9 +72,6 @@ public class DeliveryService {
                     "New delivery cannot have a finished status");
         }
 
-        // Assign courier only after all validations
-        storedCourier.assignDelivery();
-
         return deliveryRepository.save(delivery);
     }
 
