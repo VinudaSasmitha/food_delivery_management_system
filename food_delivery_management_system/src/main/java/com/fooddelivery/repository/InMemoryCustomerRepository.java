@@ -1,4 +1,3 @@
-
 package com.fooddelivery.repository;
 
 import com.fooddelivery.entity.Customer;
@@ -9,15 +8,17 @@ import java.util.*;
 @Repository
 public class InMemoryCustomerRepository implements CustomerRepository {
 
-    private final Map<String, Customer> customers = new HashMap<>();
+    private final Map<Long, Customer> customers = new HashMap<>();
 
     @Override
     public Customer save(Customer customer) {
+
         if (customer == null) {
             throw new IllegalArgumentException("Customer cannot be null");
         }
 
         customers.put(customer.getCustomerId(), customer);
+
         return customer;
     }
 
@@ -27,17 +28,17 @@ public class InMemoryCustomerRepository implements CustomerRepository {
     }
 
     @Override
-    public Optional<Customer> findById(String customerId) {
+    public Optional<Customer> findById(Long customerId) {
         return Optional.ofNullable(customers.get(customerId));
     }
 
     @Override
-    public boolean existsById(String customerId) {
+    public boolean existsById(Long customerId) {
         return customers.containsKey(customerId);
     }
 
     @Override
-    public boolean deleteById(String customerId) {
+    public boolean deleteById(Long customerId) {
         return customers.remove(customerId) != null;
     }
 }

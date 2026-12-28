@@ -23,6 +23,7 @@ public class Customer {
         setEmail(email);
         setPhoneNumber(phoneNumber);
         setAddress(address);
+
         this.active = true;
     }
 
@@ -85,7 +86,7 @@ public class Customer {
                 !phoneNumber.matches("\\+?[0-9]{10,15}")) {
             throw new IllegalArgumentException("Invalid phone number");
         }
-        this.phoneNumber = phoneNumber;
+        this.phoneNumber = phoneNumber.trim();
     }
 
     public void setAddress(String address) {

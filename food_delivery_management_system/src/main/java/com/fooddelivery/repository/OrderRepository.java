@@ -1,4 +1,3 @@
-
 package com.fooddelivery.repository;
 
 import com.fooddelivery.entity.Order;
@@ -11,9 +10,9 @@ public interface OrderRepository {
 
     List<Order> findAll();
 
-    Optional<Order> findById(String orderId);
+    Optional<Order> findById(Long orderId);
 
-    boolean existsById(String orderId);
+    boolean existsById(Long orderId);
 
-    boolean deleteById(String orderId);
+    boolean deleteById(Long orderId);
 }
