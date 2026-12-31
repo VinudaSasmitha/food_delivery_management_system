@@ -17,6 +17,7 @@ public abstract class Delivery {
 
     private String deliveryAddress;
     private DeliveryStatus deliveryStatus;
+    private BigDecimal deliveryFee;
 
     public Delivery(
             Long deliveryId,
@@ -62,6 +63,14 @@ public abstract class Delivery {
     public BigDecimal getDistanceKm() { return distanceKm; }
     public DeliveryStatus getDeliveryStatus() { return deliveryStatus; }
     public LocalDateTime getCreatedDate() { return createdDate; }
+    public BigDecimal getDeliveryFee() { return deliveryFee; }
+
+    public void setDeliveryFee(BigDecimal fee) {
+        if (fee == null || fee.compareTo(BigDecimal.ZERO) < 0)
+            throw new IllegalArgumentException("Invalid delivery fee");
+
+        this.deliveryFee = fee;
+    }
 
     public void setDeliveryAddress(String address) {
         if (address == null || address.isBlank())

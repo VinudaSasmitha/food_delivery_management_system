@@ -5,6 +5,7 @@ import com.fooddelivery.exception.*;
 import com.fooddelivery.model.Payment;
 import com.fooddelivery.enums.PaymentStatus;
 import com.fooddelivery.repository.PaymentRepository;
+import com.fooddelivery.enums.OrderStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,6 +26,10 @@ public class PaymentService {
 
         if (paymentRepository.existsById(payment.getPaymentId())) {
             throw new DuplicateResourceException("Payment ID already exists");
+        }
+
+        if (payment.getOrder().getOrderStatus() == OrderStatus.CANCELLED) {
+            throw new IllegalStateException("Cannot pay for a cancelled order");
         }
 
         // An order cannot be paid twice (a failed payment can be retried)

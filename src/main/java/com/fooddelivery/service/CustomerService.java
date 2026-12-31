@@ -4,6 +4,7 @@ import com.fooddelivery.exception.*;
 
 import com.fooddelivery.model.Customer;
 import com.fooddelivery.repository.CustomerRepository;
+import com.fooddelivery.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,9 +13,12 @@ import java.util.List;
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
+    private final OrderRepository orderRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepository customerRepository,
+            OrderRepository orderRepository) {
         this.customerRepository = customerRepository;
+        this.orderRepository = orderRepository;
     }
 
     public Customer createCustomer(Customer customer) {
@@ -64,6 +68,13 @@ public class CustomerService {
     }
 
     public void deleteCustomer(Long customerId) {
+        boolean hasOrders = orderRepository.findAll().stream()
+                .anyMatch(order -> order.getCustomer().getCustomerId().equals(customerId));
+
+        if (hasOrders) {
+            throw new IllegalStateException("Cannot delete a customer that has orders");
+        }
+
         if (!customerRepository.deleteById(customerId)) {
             throw new ResourceNotFoundException("Customer not found");
         }

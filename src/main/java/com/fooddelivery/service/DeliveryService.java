@@ -10,6 +10,8 @@ import com.fooddelivery.repository.DeliveryRepository;
 import com.fooddelivery.repository.OrderRepository;
 import com.fooddelivery.repository.CourierRepository;
 
+import com.fooddelivery.enums.OrderStatus;
+import com.fooddelivery.strategy.DeliveryFeeStrategy;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -21,15 +23,18 @@ public class DeliveryService {
     private final DeliveryRepository deliveryRepository;
     private final OrderRepository orderRepository;
     private final CourierRepository courierRepository;
+    private final DeliveryFeeStrategy feeStrategy;
 
     public DeliveryService(
             DeliveryRepository deliveryRepository,
             OrderRepository orderRepository,
-            CourierRepository courierRepository) {
+            CourierRepository courierRepository,
+            DeliveryFeeStrategy feeStrategy) {
 
         this.deliveryRepository = deliveryRepository;
         this.orderRepository = orderRepository;
         this.courierRepository = courierRepository;
+        this.feeStrategy = feeStrategy;
     }
 
     // Create a new delivery
@@ -66,6 +71,10 @@ public class DeliveryService {
         // Validate order
         storedOrder.validateOrder();
 
+        if (storedOrder.getOrderStatus() == OrderStatus.CANCELLED) {
+            throw new IllegalStateException("Cannot deliver a cancelled order");
+        }
+
         // New delivery cannot start in a finished state
         if (delivery.getDeliveryStatus() == DeliveryStatus.DELIVERED
                 || delivery.getDeliveryStatus() == DeliveryStatus.CANCELLED) {
@@ -84,6 +93,8 @@ public class DeliveryService {
         }
 
         // Assign courier only after all validations
+        delivery.setDeliveryFee(feeStrategy.calculate(delivery));
+
         storedCourier.assignDelivery();
 
         return deliveryRepository.save(delivery);
@@ -114,14 +125,9 @@ public class DeliveryService {
         return deliveryRepository.save(delivery);
     }
 
-    // Calculate delivery fee
-    public BigDecimal calculateDeliveryFee(
-            Long deliveryId,
-            BigDecimal ratePerKm) {
-
-        Delivery delivery = getDeliveryById(deliveryId);
-
-        return delivery.calculateTotalDeliveryFee(ratePerKm);
+    // The fee is calculated when the delivery is created
+    public BigDecimal calculateDeliveryFee(Long deliveryId) {
+        return getDeliveryById(deliveryId).getDeliveryFee();
     }
 
     // Get deliveries assigned to a courier
