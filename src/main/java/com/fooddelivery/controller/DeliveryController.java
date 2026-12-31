@@ -1,5 +1,6 @@
 package com.fooddelivery.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import com.fooddelivery.dto.DeliveryRequest;
 import com.fooddelivery.model.*;
 import com.fooddelivery.enums.DeliveryStatus;
@@ -30,39 +31,45 @@ public class DeliveryController {
     }
 
     @PostMapping
+    @Operation(summary = "Create a delivery")
     @ResponseStatus(HttpStatus.CREATED)
     public Delivery create(@Valid @RequestBody DeliveryRequest request) {
         return deliveryService.createDelivery(toEntity(request));
     }
 
     @GetMapping
+    @Operation(summary = "List all deliveries")
     public List<Delivery> getAll() {
         return deliveryService.getAllDeliveries();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Get one delivery by ID")
     public Delivery getById(@PathVariable Long id) {
         return deliveryService.getDeliveryById(id);
     }
 
     @GetMapping("/courier/{courierId}")
+    @Operation(summary = "List the deliveries of one courier")
     public List<Delivery> getByCourier(@PathVariable Long courierId) {
         return deliveryService.getDeliveriesByCourier(courierId);
     }
 
     @PatchMapping("/{id}/status")
+    @Operation(summary = "Change the status of a delivery")
     public Delivery updateStatus(@PathVariable Long id,
                                  @RequestParam DeliveryStatus status) {
         return deliveryService.updateDeliveryStatus(id, status);
     }
 
     @GetMapping("/{id}/fee")
-    public BigDecimal getFee(@PathVariable Long id,
-                             @RequestParam BigDecimal ratePerKm) {
-        return deliveryService.calculateDeliveryFee(id, ratePerKm);
+    @Operation(summary = "Get the delivery fee")
+    public BigDecimal getFee(@PathVariable Long id) {
+        return deliveryService.calculateDeliveryFee(id);
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Delete a delivery")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         deliveryService.deleteDelivery(id);

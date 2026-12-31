@@ -7,8 +7,8 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 
 public record PaymentRequest(
-        @NotNull Long paymentId,
-        @NotNull Long orderId,
+        @NotNull @Positive Long paymentId,
+        @NotNull @Positive Long orderId,
         @NotNull @Positive BigDecimal amount,
         @NotNull PaymentMethod paymentMethod) {
 }
